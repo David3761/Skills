@@ -160,7 +160,7 @@ Run it once, because it takes long: after every review piece is approved and the
 - If `~/Projects/skills/` has a review skill for this project's language (such as `flutter-review`), invoke it with its fullest mode, and pass the story's goal, the user's decisions, the API document and the design links as its context.
 - Otherwise review the change yourself, as a reviewer who hasn't seen this conversation would. Read `~/Projects/skills/audit/SKILL.md` and run its rules pass, bugs pass and finding checks, with its report format, on the changed and untracked files plus their callers and the code they rely on, instead of the whole repo. Older problems you notice outside the change go in one short line each.
 
-Show the user the findings and let them choose what to fix. Don't run it again on your own. Fixes that introduce a new pattern go through step 3 instead.
+Show the user the findings and let them choose what to fix. Don't run it again on your own. Fixes that introduce a new pattern go through step 3 instead. Each finding the user has you fix that could happen again gets registered in the mistakes files, as pillar 3 says.
 
 ## 6. Hand off
 
