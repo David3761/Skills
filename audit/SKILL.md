@@ -106,8 +106,8 @@ Run the project's analyzer or linter and a formatter check that writes nothing, 
 ## 8. Rules pass (`style` and `both`)
 
 1. Collect the rules, reading them when the audit runs and not from memory, so new rules apply straight away:
-   - `~/Projects/skills/previous-mistakes/general.md`, the mistakes registered across all projects, plus the language's file for this project (`flutter.md` for Flutter). If one is missing, say so at the top of the report, because the audit is much weaker without it;
-   - every file in `~/.claude/projects/*/memory/` with `guideline` in its name, from all projects. Copies overlap, so use the union;
+   - `~/Projects/skills/previous-mistakes/general.md`, the mistakes registered across all projects, plus the language's file for this project (`flutter.md` for Flutter, `typescript.md` for TypeScript). If one is missing, say so at the top of the report, because the audit is much weaker without it;
+   - every file in `~/.claude/projects/*/memory/` with `guideline` in its name, from all projects. Copies overlap, so use the union. Each is written for one team's stack: in a project on a different stack, apply only its rules that don't depend on that stack, and say which in the report;
    - every other rule or feedback file in this project's own memory folder, and any `CLAUDE.md` from section 5;
    - for Flutter, the "Required architecture" section of flutter-review.
 2. Make a checklist with one entry per rule: each heading in the mistakes files, each numbered or bulleted rule in a guidelines file, and each feedback file. A single PASS for a whole section of rules hides the one that was missed. Mark each entry PASS, FAIL or N/A for the audited scope.

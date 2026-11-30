@@ -53,7 +53,7 @@ The same mistakes keep coming back, which is why they're written down.
 
 - Before writing code, read these when the skill runs, not from memory, so newly registered rules apply:
   - `~/Projects/skills/previous-mistakes/general.md`, the mistakes registered across all projects that apply in any language;
-  - every file with `guideline` in its name in `~/.claude/projects/*/memory/`;
+  - every file with `guideline` in its name in `~/.claude/projects/*/memory/`. Each is written for one team's stack. In a project on a different stack (another language or framework), apply only its rules that don't depend on that stack, such as bracing every `if` body, and tell the user which ones you're applying;
   - this project's memory folder: `~/.claude/projects/<the project's absolute path, with every character that isn't a letter or digit replaced by ->/memory/` (compare case-insensitively, because the drive letter's case varies), its `MEMORY.md` and the files it lists;
   - any `CLAUDE.md` in the project, plus its manifest and its linter and formatter config (such as `package.json`, `pyproject.toml`, `go.mod`, `.eslintrc`).
 - Apply the rules while you write, not as a cleanup pass afterwards. Before you send a review piece or finish a file, check the new code against the mistakes file again.
@@ -101,6 +101,7 @@ Only for a story big enough to split: several screens or flows, or screens plus 
 - Before searching the code, run `node ~/Projects/skills/tools/codebase-map.js <the project's root>` once. It lists the project's top-level classes, functions and exports per folder, so you can see what already exists without searching for it. It's only a shortcut, not a limit: it shows names, not behaviour, and leaves out private code and anything past its size limit, so search and read files whenever you need more than it shows. If it prints nothing or `node` isn't available, search as usual.
 - Read the story and everything passed with it. Open design links with the design tool you have and take exact values. Read the API document for the endpoints the story uses. For a big story, split this research (see "Agents for big stories").
 - Read the code the story touches and the closest existing feature. That feature is where most of your patterns will come from.
+- When the story builds from a spec, design or API document, reread the section behind each piece you'll build and list what it leaves undecided: names it uses without defining their fields, replies and confirmations it doesn't describe, error and retry paths, missing values. A gap found at the last piece costs a round of questions in the middle of the story; found here, it joins the others.
 - Ask your open questions together, before you plan.
 
 ## 2. Plan
@@ -128,9 +129,11 @@ Send a piece for review when it:
 - adds structure the story didn't need (pillar 2);
 - handles authentication, tokens or stored user data.
 
+Tests are never sent, even a new kind of test: what matters to the user is what a test claims, not its code. List each new kind of test at hand-off with what it checks, in one line, and let the final review read the code. A decision you make while writing a test (a limit, a scope, a behaviour it pins down) is still the user's, so raise it on its own.
+
 A piece can be a few lines in any file. When you're not sure whether something counts, send it: a quick look costs less than a rework after the final review.
 
-Send a piece before writing the code that builds on it, so a rejected pattern doesn't spread. Pieces that don't depend on each other can go in one message. Use this format, then wait for the answer:
+Send a piece before writing the code that builds on it, so a rejected pattern doesn't spread. Send one piece per message, even when the next one is ready: the user may have questions about it, and a second piece in the same message gets lost below them. Use this format, then wait for the answer before sending the next piece:
 
 ```markdown
 **Review: <short name>** in `path/to/file` (<where in the file>)
@@ -164,6 +167,6 @@ Show the user the findings and let them choose what to fix. Don't run it again o
 
 ## 6. Hand off
 
-Summarize briefly: what the story now does, the pieces the user approved, the decisions made along the way, what you couldn't check (a real server, a device, part of the design), and notes worth putting in the pull request. The user commits.
+Summarize briefly: what the story now does, the pieces the user approved, the decisions made along the way, each new kind of test with what it checks, what you couldn't check (a real server, a device, part of the design), and notes worth putting in the pull request. The user commits.
 
 Delete the story's progress file, if there is one (see "Progress file").

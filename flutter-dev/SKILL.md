@@ -1,8 +1,8 @@
 ---
 name: flutter-dev
-description: "Develops a whole story in a Flutter project, from the story, design and API documents to finished, reviewed code. It follows the general-dev skill's workflow (reading the written rules at run time, planning layer by layer, sending the user only the code that departs from agreed patterns) and adds the Flutter rules, the Flutter mistakes and the required architecture, then runs flutter-review once the pieces are approved. Started only when the user types /flutter-dev."
+description: "Develops a whole story in a Flutter project, from the story, design and API documents to finished, reviewed code. It follows the general-dev skill's workflow (reading the written rules at run time, planning layer by layer, sending the user only the code that departs from agreed patterns) and adds the Flutter rules, the Flutter mistakes and the required architecture, then runs flutter-review once the pieces are approved. Use it only when the user asks for it, by typing /flutter-dev or by asking for the flutter-dev skill."
 argument-hint: "[story text or link] [design link] [API document] [notes]"
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Develop a Flutter story
