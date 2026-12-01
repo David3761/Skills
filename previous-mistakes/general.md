@@ -178,3 +178,26 @@ When someone corrects your work, or a review flags something that could happen a
 **How to apply:**
 - When a sender retries until it hears back, every outcome has to name the item it's about, including refusals of malformed input. Read the ID with a minimal check when the full check fails, and leave it out only when it can't be read at all.
 - Before designing around a risk, check that it exists: who receives the value, and what a wrong one could do there.
+
+## Keep numbered lists in order when adding to them
+
+**Why:** New items were inserted in the middle of a numbered to-do list, three times, leaving it reading 1, 2, 3, 4, 7, 8, 5, 6. Readers refer to items by number, so a list out of order sends them to the wrong item.
+
+**How to apply:** Add a new item at the end with the next number, or renumber the whole list. After editing a numbered list in a document or memory file, read the numbers back in order.
+
+## When a set changes, update every list of it
+
+**Why:** After a contract gained an error code (`workspace_suspended`) and a message field (`repo`), a spec's table of connection errors and a feature list's description of the message stamp still showed the old set. A consistency check missed both, because it only searched for removed names, never for lists missing a new one.
+
+**How to apply:**
+- When adding or removing a member of a set (error codes, fields, frames, settings, states), search the docs and code for the set's other members to find every list of it, and update each one.
+- A consistency check compares each list against the full current set, not only for names that should be gone.
+
+## Normalize an identifier the way its owner compares it
+
+**Why:** A repository key lower-cased a remote URL's host but kept its path's case, and a test pinned that. GitHub, GitLab and Bitbucket ignore case in owner and repository names, so teammates who cloned `Acme/Checkout` and `acme/checkout` got different keys and silently ended up apart.
+
+**How to apply:**
+- Before normalizing, hashing or comparing an identifier that matches things up (URLs, emails, user names, paths), check how the system that owns it compares it: case, trailing slashes, suffixes such as `.git`, Unicode forms. Normalize every part that system treats as equal, not only the obvious one.
+- Test variants that differ in each of those ways, in every part of the identifier.
+- A test that pins a quirk isn't a reason to keep it. Find the reason behind it, or change it.
